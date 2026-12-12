@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4edda">
+  <title>Мои задачи</title>
+  <link rel="icon" href="mug.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <time><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span id="date"></span></time>
+      <h1>Мои задачи</h1>
+    </div>
+    <img src="mug.svg" alt="">
+  </header>
+  <section aria-label="Список задач">
+    <form>
+      <input id="task" placeholder="Что нужно сделать?" aria-label="Новая задача" maxlength="300" autocomplete="off" required>
+      <button class="add" aria-label="Добавить"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><span>Добавить</span></button>
+    </form>
+    <p id="warning" role="alert" hidden>Браузер заблокировал сохранение. После перезагрузки изменения могут пропасть.</p>
+    <div class="filters" role="group" aria-label="Показать задачи">
+      <button aria-pressed="true">Все <span></span></button>
+      <button aria-pressed="false">Активные <span></span></button>
+      <button aria-pressed="false">Выполненные <span></span></button>
+    </div>
+    <ul></ul>
+    <p id="empty" hidden></p>
+    <footer>
+      <span id="summary" aria-live="polite"></span>
+      <progress aria-label="Выполнено"></progress>
+    </footer>
+  </section>
+</main>
+<template>
+  <li>
+    <label><input type="checkbox"><span></span></label>
+    <button class="delete" title="Удалить задачу"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></svg></button>
+  </li>
+</template>
+</body>
+</html>

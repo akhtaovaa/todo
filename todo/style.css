@@ -1,0 +1,86 @@
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope-cyrillic-wght-normal.woff2);
+  unicode-range: U+0400-045F;
+  font-weight: 200 800;
+}
+* { box-sizing: border-box }
+body {
+  --berry: #7a4854;
+  --line: #e7d9cd;
+  margin: 0;
+  background: radial-gradient(#7a485425 .9px, transparent 1px) 0 0 / 19px 19px #f4edda;
+  font: 600 16px Manrope, sans-serif;
+  color: var(--berry);
+}
+main { width: min(736px, 92%); margin: clamp(24px, 7vh, 90px) auto 60px }
+header, time, form, .filters, button, li, label, footer { display: flex; align-items: center }
+header { justify-content: space-between; padding: 0 12px 14px }
+header img { width: 27% }
+time { gap: 9px; font-weight: 700 }
+#date::first-letter { text-transform: uppercase }
+h1 { margin: 4px 0 0; font-size: clamp(32px, 7.8vw, 66px); line-height: 1.15; letter-spacing: -.055em }
+section {
+  background: #fffcf4;
+  border: 2px solid;
+  border-radius: 26px;
+  box-shadow: 5px 6px var(--berry);
+  padding: 32px 34px 26px;
+}
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+button, input { color: inherit; font: inherit }
+button, label, input[type=checkbox] { cursor: pointer }
+button { border: none; background: none; justify-content: center; padding: 0; font-weight: 700; transition: background .15s }
+:focus-visible { outline: 3px solid #bf777c; outline-offset: 3px }
+form { gap: 12px }
+#task, .add { height: 54px; border-radius: 14px }
+#task { flex: 1; min-width: 0; padding: 0 18px; border: 1.5px solid #cbb2ae; background: #fffefa; color: #482e36 }
+#task::placeholder { color: #967f7d; font-weight: 500 }
+.add { padding: 0 23px; gap: 9px; background: var(--berry); color: #fff9e9 }
+.add svg { stroke-width: 2.4; width: 22px; height: 22px }
+.add:hover { background: #603541 }
+.filters { margin-top: 26px; gap: 7px; padding-bottom: 17px; border-bottom: 1px solid var(--line) }
+.filters button { padding: 8px 14px; gap: 7px; font-size: 15px; border-radius: 30px }
+.filters button:hover, .delete:hover { background: #f6ede6; color: var(--berry) }
+.filters button[aria-pressed=true] { background: #f0dfda; color: #6b3846 }
+.filters span { font-size: .88em; opacity: .8 }
+ul { padding: 0; margin: 0 }
+li { min-height: 65px; gap: 8px; border-bottom: 1px solid var(--line) }
+label { flex: 1; gap: 16px; padding: 16px 0; font-size: 17px; color: #452f35; overflow-wrap: anywhere }
+input[type=checkbox] {
+  flex: none; margin: 0 0 0 2px; appearance: none; width: 24px; height: 24px;
+  border: 2px solid #986d74; border-radius: 50%; display: grid; place-items: center;
+}
+label:hover input { border-color: var(--berry); box-shadow: 0 0 0 4px #f2e5df }
+input[type=checkbox]:checked { background: var(--berry); border-color: var(--berry) }
+:checked::after { content: ''; width: 10px; height: 5px; border: solid white; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg) }
+:checked + span { text-decoration: line-through; color: #998586 }
+.delete { color: #a18080; width: 40px; height: 40px; margin-right: -6px; border-radius: 50%; flex: none }
+.delete svg { stroke-width: 1.7 }
+footer { padding-top: 24px; font-size: 14px; gap: 22px; font-weight: 700 }
+progress { flex: 1; min-width: 0; appearance: none; border: 0; border-radius: 10px; height: 9px; background: #eee3da; overflow: hidden }
+progress::-webkit-progress-bar { background: transparent }
+progress::-webkit-progress-value { background: var(--berry); border-radius: 10px; transition: width .25s }
+progress::-moz-progress-bar { background: var(--berry) }
+#empty { padding: 36px 0; text-align: center }
+@media (max-width: 600px) {
+  main { width: 91% }
+  header { padding: 0 0 12px }
+  header img { width: 32% }
+  time, footer { font-size: 13px; gap: 6px }
+  time svg { width: 16px }
+  section { padding: 19px 15px; border-radius: 20px; box-shadow: 3px 4px var(--berry) }
+  form { gap: 8px }
+  #task, .add { height: 48px; padding: 0 12px }
+  .add span { display: none }
+  .filters { margin-top: 18px; gap: 0; justify-content: space-between; padding-bottom: 13px; flex-wrap: wrap }
+  .filters button { padding: 8px 1.6vw; gap: 4px; font-size: clamp(11px, 3.25vw, 14px) }
+  li { min-height: 59px }
+  label { font-size: 15px; gap: 11px }
+  footer { padding-top: 18px; gap: 14px }
+}
